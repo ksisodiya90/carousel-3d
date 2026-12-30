@@ -218,7 +218,7 @@ A mood is five colours that belong together: **card** (the paper), **ink** (all 
 - Never give two neighbours the same mood. The blend of the room during a swipe is half of the magic.
 - A dark or strong card in a room of another colour looks better than the same colour twice (see `sky` and `marigold`).
 - **Brand colour:** write `mood: '#5b2fd6'` and the engine makes the other four. If the colour is too close to both light and dark text, the card moves lighter or darker, only as far as readable text needs. For a whole brand deck, use the brand colour on the first and last card and on every second or third card between, with `night`, `harbor` or `forest` in the gaps.
-- **What never changes:** the gold rim, the cream back (`#f6efe2` with text `#1d1614`) and the dark control bar with one yellow button (`#ffd98a`). They make eight colours look like one deck. To change them for a brand, set `--gold`, `--paper`, `--paper-ink`, `--rule` and `--focus` on `.deck`.
+- **What never changes:** the gold rim, the cream back (`#f6efe2` with text `#1d1614`) and the dark control bar with one aqua button (`#7de2d1`, the `--focus` colour). They make eight colours look like one deck. To change them for a brand, set `--gold`, `--paper`, `--paper-ink`, `--rule` and `--focus` on `.deck`.
 
 ## 7. Type and size
 
@@ -540,7 +540,7 @@ const deck = createDeck(document.getElementById('deck'), cards, { page: true });
 
 ```css
 /* 3D card carousel: styles. Inside a card, 1em = 5% of the card's width, so everything scales with it. */
-.deck{--gold:linear-gradient(135deg,#ffe6ac,#c8903a 38%,#f6d48c 58%,#a06c26);--focus:#ffd98a;--paper:#f6efe2;--paper-ink:#1d1614;--rule:#c5401f;
+.deck{--gold:linear-gradient(135deg,#ffe6ac,#c8903a 38%,#f6d48c 58%,#a06c26);--focus:#7de2d1;--paper:#f6efe2;--paper-ink:#1d1614;--rule:#c5401f;
   --font:ui-rounded,"SF Pro Rounded","Avenir Next","Segoe UI",system-ui,sans-serif;--radius:1em;--thick:.4em;
   container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;height:100%;min-height:24rem;color:#fff;font:1rem/1.4 var(--font);
   background:radial-gradient(ellipse at 50% 45%,var(--room,#c4593a),var(--edge,#2a0b14) 78%);-webkit-user-select:none;user-select:none}
@@ -619,7 +619,7 @@ const deck = createDeck(document.getElementById('deck'), cards, { page: true });
 .deck-progress>*::after{background:#fff;transform:scaleX(var(--f));transform-origin:0 0}
 .deck-controls{position:relative;z-index:2;flex:none;margin:0 auto max(.9rem,env(safe-area-inset-bottom));display:flex;align-items:center;background:#0b0709d9;border-radius:1.65rem;padding:.25rem;box-shadow:0 .4rem 1.6rem #0006,inset 0 0 0 1px #ffffff1c}
 .deck-pos{min-width:3.6rem;text-align:center;font-size:.94rem;color:#e4dad4;font-variant-numeric:tabular-nums;white-space:nowrap}
-.deck .deck-flip{background:#ffd98a;color:#1d1614;font-weight:700}.deck .deck-flip:hover{background:#fff}.deck .deck-flip:disabled{background:#ffd98a}
+.deck .deck-flip{background:var(--focus);color:#1d1614;font-weight:700}.deck .deck-flip:hover{background:#fff}.deck .deck-flip:disabled{background:var(--focus)}
 .deck-all :is([data-do=prev],[data-do=next],[data-do=flip],.deck-pos){display:none}
 .deck-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 

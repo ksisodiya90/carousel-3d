@@ -9,7 +9,7 @@
 <!-- The carousel itself is in three blocks: #deck-css (styles), #deck-engine (script) and #deck-3d (optional). Everything else on this page only explains it. The written guide is SKILL.md. -->
 <style id="deck-css">
 /* 3D card carousel: styles. Inside a card, 1em = 5% of the card's width, so everything scales with it. */
-.deck{--gold:linear-gradient(135deg,#ffe6ac,#c8903a 38%,#f6d48c 58%,#a06c26);--focus:#ffd98a;--paper:#f6efe2;--paper-ink:#1d1614;--rule:#c5401f;
+.deck{--gold:linear-gradient(135deg,#ffe6ac,#c8903a 38%,#f6d48c 58%,#a06c26);--focus:#7de2d1;--paper:#f6efe2;--paper-ink:#1d1614;--rule:#c5401f;
   --font:ui-rounded,"SF Pro Rounded","Avenir Next","Segoe UI",system-ui,sans-serif;--radius:1em;--thick:.4em;
   container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;height:100%;min-height:24rem;color:#fff;font:1rem/1.4 var(--font);
   background:radial-gradient(ellipse at 50% 45%,var(--room,#c4593a),var(--edge,#2a0b14) 78%);-webkit-user-select:none;user-select:none}
@@ -88,7 +88,7 @@
 .deck-progress>*::after{background:#fff;transform:scaleX(var(--f));transform-origin:0 0}
 .deck-controls{position:relative;z-index:2;flex:none;margin:0 auto max(.9rem,env(safe-area-inset-bottom));display:flex;align-items:center;background:#0b0709d9;border-radius:1.65rem;padding:.25rem;box-shadow:0 .4rem 1.6rem #0006,inset 0 0 0 1px #ffffff1c}
 .deck-pos{min-width:3.6rem;text-align:center;font-size:.94rem;color:#e4dad4;font-variant-numeric:tabular-nums;white-space:nowrap}
-.deck .deck-flip{background:#ffd98a;color:#1d1614;font-weight:700}.deck .deck-flip:hover{background:#fff}.deck .deck-flip:disabled{background:#ffd98a}
+.deck .deck-flip{background:var(--focus);color:#1d1614;font-weight:700}.deck .deck-flip:hover{background:#fff}.deck .deck-flip:disabled{background:var(--focus)}
 .deck-all :is([data-do=prev],[data-do=next],[data-do=flip],.deck-pos){display:none}
 .deck-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
@@ -112,15 +112,15 @@
 @media (prefers-reduced-motion:reduce){.deck *{animation:none!important;transition:none!important}}
 </style>
 <style>
-:root{color-scheme:dark;--bg:#170d14;--fg:#f8efe6;--soft:#cdbfb6;--hair:#ffffff1f;--sun:#ffd98a;--font:ui-rounded,"SF Pro Rounded","Avenir Next","Segoe UI",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root{color-scheme:dark;--bg:#170d14;--fg:#f8efe6;--soft:#cdbfb6;--hair:#ffffff1f;--main:#7de2d1;--font:ui-rounded,"SF Pro Rounded","Avenir Next","Segoe UI",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:1.0625rem/1.6 var(--font)}
 h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}h2{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:800}h3{font-size:1.35rem;font-weight:750;margin:3.2rem 0 .6rem}
-p{margin:.8rem 0;max-width:64ch;text-wrap:pretty}a{color:var(--sun)}.soft{color:var(--soft)}.lead{font-size:1.22rem;line-height:1.5;max-width:52ch}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:.3rem}
+p{margin:.8rem 0;max-width:64ch;text-wrap:pretty}a{color:var(--main)}.soft{color:var(--soft)}.lead{font-size:1.22rem;line-height:1.5;max-width:52ch}
+:focus-visible{outline:3px solid var(--main);outline-offset:3px;border-radius:.3rem}
 button,select,input{font:inherit}
 .btn{border:0;cursor:pointer;min-height:2.75rem;padding:.35rem 1.1rem;border-radius:1.4rem;background:#ffffff1c;color:inherit;font-weight:600}.btn:hover{background:#ffffff33}
-.btn.main,.btn[aria-pressed=true]{background:var(--sun);color:#1d1614}.btn.small{min-height:2.75rem;font-size:.9rem;padding:.2rem .95rem}
+.btn.main,.btn[aria-pressed=true]{background:var(--main);color:#1d1614}.btn.small{min-height:2.75rem;font-size:.9rem;padding:.2rem .95rem}
 .row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
 code{font:.88em var(--mono);background:#ffffff14;padding:.1em .38em;border-radius:.35em;overflow-wrap:anywhere}
 pre{margin:1rem 0;padding:1.1rem 1.2rem;background:#0c0710;border-radius:.9rem;overflow:auto;font:.84rem/1.6 var(--mono);max-height:26rem;tab-size:2}pre code{background:none;padding:0;font:inherit;overflow-wrap:normal}
@@ -128,9 +128,9 @@ pre{margin:1rem 0;padding:1.1rem 1.2rem;background:#0c0710;border-radius:.9rem;o
 .hero{position:relative}.hero .deck-floats{clip-path:inset(10rem 0 0)}.hero .deck{height:100svh;min-height:44rem;padding-top:10.5rem}
 .hero header{position:absolute;z-index:4;inset:0 0 auto;padding:1.5rem clamp(1.1rem,4vw,3rem) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.9rem 2rem;align-items:start;pointer-events:none}.hero header>*{pointer-events:auto}
 .hero h1{font-size:clamp(2.1rem,5vw,3.9rem);font-weight:850;letter-spacing:-.035em}.hero header p{margin:.5rem 0 0;max-width:44ch;line-height:1.4;font-size:1.05rem}
-.pick{display:grid;gap:.45rem;justify-items:end}.pick .row{justify-content:flex-end;gap:.3rem}.pick .btn{background:#0b070999}.pick .btn[aria-pressed=true]{background:var(--sun)}
+.pick{display:grid;gap:.45rem;justify-items:end}.pick .row{justify-content:flex-end;gap:.3rem}.pick .btn{background:#0b070999}.pick .btn[aria-pressed=true]{background:var(--main)}
 .wrap{max-width:86rem;margin:auto;padding:0 clamp(1.1rem,4vw,3rem);display:grid;grid-template-columns:11.5rem minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem)}
-nav.toc{position:sticky;top:1.2rem;align-self:start;margin-top:5.5rem;max-height:calc(100vh - 2.4rem);overflow:auto;font-size:.95rem}nav.toc a{display:block;padding:.32rem .7rem;border-radius:.6rem;color:var(--soft);text-decoration:none}nav.toc a:hover{color:var(--fg);background:#ffffff12}nav.toc a[aria-current]{color:#1d1614;background:var(--sun);font-weight:650}
+nav.toc{position:sticky;top:1.2rem;align-self:start;margin-top:5.5rem;max-height:calc(100vh - 2.4rem);overflow:auto;font-size:.95rem}nav.toc a{display:block;padding:.32rem .7rem;border-radius:.6rem;color:var(--soft);text-decoration:none}nav.toc a:hover{color:var(--fg);background:#ffffff12}nav.toc a[aria-current]{color:#1d1614;background:var(--main);font-weight:650}
 nav.toc summary{display:none}
 section{padding:clamp(3.5rem,8vw,6rem) 0 0}main{padding-bottom:7rem}
 .panel{border-radius:1.4rem;overflow:hidden;margin:1.6rem 0;position:relative}.panel>.deck{height:100%}
@@ -142,16 +142,16 @@ table{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.98rem}th,td
 
 /* a card outside the carousel */
 .still{display:block!important;height:auto!important;min-height:0!important;overflow:visible!important;background:none!important;perspective:1100px;width:var(--w)}.still .deck-card{position:relative;left:0;top:0;cursor:default}.still .deck-back{visibility:hidden}
-.recipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:2.6rem 1.8rem;margin:2rem 0}.recipes h4{margin:1.1rem 0 .15rem;font-size:1.12rem}.recipes>div>p{margin:0;font-size:.96rem;color:var(--soft);line-height:1.45}.recipes summary{cursor:pointer;min-height:2.75rem;display:flex;align-items:center;color:var(--sun);font-size:.94rem;font-weight:600}.recipes pre{font-size:.76rem;margin:0}
+.recipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:2.6rem 1.8rem;margin:2rem 0}.recipes h4{margin:1.1rem 0 .15rem;font-size:1.12rem}.recipes>div>p{margin:0;font-size:.96rem;color:var(--soft);line-height:1.45}.recipes summary{cursor:pointer;min-height:2.75rem;display:flex;align-items:center;color:var(--main);font-size:.94rem;font-weight:600}.recipes pre{font-size:.76rem;margin:0}
 .recipes .still .deck-card{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.recipes .still:hover .deck-card{transform:rotateY(-14deg) rotateX(5deg)}
 
 .apart{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem;align-items:center;margin:1.6rem 0}.stagebox{height:38rem;border-radius:1.4rem;background:radial-gradient(ellipse at 50% 45%,#3f7fc4,#06152b 80%);display:grid;place-items:center;overflow:hidden}
 .stagebox .still{perspective:1500px}.stagebox .deck-core{transform:translateZ(calc(var(--apart)*-4.5em))}.stagebox .deck-side{opacity:calc(1 - var(--apart)*3)}.stagebox .deck-back{visibility:visible;backface-visibility:visible;transform:translateZ(calc(var(--thick)/-2 - var(--apart)*9em)) rotateY(180deg)}.stagebox .deck-back *{backface-visibility:visible}.stagebox .deck-back-text{opacity:.25}
 .parts{list-style:none;margin:0;padding:0}.parts button{display:grid;grid-template-columns:8.6rem 1fr;gap:.8rem;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--hair);color:inherit;padding:.55rem .5rem;cursor:pointer;line-height:1.4;min-height:2.75rem}.parts button:hover,.parts button[aria-pressed=true]{background:#ffffff14}.parts b{font-weight:650}.parts span{color:var(--soft);font-size:.95rem}
-.hl{outline:3px solid var(--sun)!important;outline-offset:3px;border-radius:.4em}
-input[type=range]{width:100%;accent-color:var(--sun);min-height:2.75rem;margin:0}label.sl{display:grid;gap:.1rem;font-weight:600;font-size:.96rem}label.sl output{font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}
+.hl{outline:3px solid var(--main)!important;outline-offset:3px;border-radius:.4em}
+input[type=range]{width:100%;accent-color:var(--main);min-height:2.75rem;margin:0}label.sl{display:grid;gap:.1rem;font-weight:600;font-size:.96rem}label.sl output{font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}
 
-.shapes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.6rem;margin:1rem 0}.shapes button{border:0;cursor:pointer;background:#ffffff10;color:inherit;border-radius:1rem;padding:.7rem .4rem .8rem;font-weight:650}.shapes button:hover{background:#ffffff20}.shapes button[aria-pressed=true]{background:var(--sun);color:#1d1614}.shapes svg{display:block;width:100%;height:auto}
+.shapes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.6rem;margin:1rem 0}.shapes button{border:0;cursor:pointer;background:#ffffff10;color:inherit;border-radius:1rem;padding:.7rem .4rem .8rem;font-weight:650}.shapes button:hover{background:#ffffff20}.shapes button[aria-pressed=true]{background:var(--main);color:#1d1614}.shapes svg{display:block;width:100%;height:auto}
 .moods{display:grid;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr));gap:1rem;margin:1.6rem 0}.mood{border-radius:1.2rem;padding:1.2rem 1.2rem .9rem;color:#fff}.mood h4{margin:0 0 .8rem;font-size:1.1rem}.mood .chip{border-radius:.8rem;padding:.7rem .9rem;display:flex;align-items:baseline;justify-content:space-between;font-weight:600}.mood .chip b{font-size:2.2rem;line-height:1;font-weight:850}
 .hex{display:grid;grid-template-columns:repeat(2,1fr);gap:.1rem .5rem;margin-top:.6rem}.hex button{background:none;border:0;color:#fff;text-align:left;padding:.35rem .3rem;cursor:pointer;font-size:.84rem;line-height:1.3;border-radius:.4rem;min-height:2.75rem}.hex button:hover{background:#0004}.hex b{display:block;font:600 .84rem var(--mono)}
 .maker{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:2.4rem;align-items:center;border-radius:1.4rem;padding:2.2rem;margin:1.6rem 0}input[type=color]{width:4.5rem;height:2.9rem;border:0;border-radius:.7rem;background:none;padding:0;cursor:pointer}
@@ -162,8 +162,8 @@ input[type=range]{width:100%;accent-color:var(--sun);min-height:2.75rem;margin:0
 .curve{width:100%;height:auto;display:block;background:#0c0710;border-radius:1rem}
 .moves td:last-child{white-space:nowrap;width:1%}
 .frames{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;background:#0c0710;border-radius:1.4rem;padding:1.4rem;min-height:44rem;margin:1rem 0;overflow:auto}.frames>.deck{border-radius:1.6rem;flex:none;max-width:100%;box-shadow:0 0 0 .5rem #33242d}
-.toast{position:fixed;left:50%;bottom:1.4rem;translate:-50% 0;background:var(--sun);color:#1d1614;font-weight:650;padding:.6rem 1.2rem;border-radius:2rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}.toast.on{opacity:1}
-.check{list-style:none;padding:0;max-width:66ch}.check label{display:flex;gap:.9rem;padding:.6rem 0;border-bottom:1px solid var(--hair);cursor:pointer;min-height:2.75rem}.check input{width:1.25rem;height:1.25rem;accent-color:var(--sun);flex:none;margin-top:.2rem}
+.toast{position:fixed;left:50%;bottom:1.4rem;translate:-50% 0;background:var(--main);color:#1d1614;font-weight:650;padding:.6rem 1.2rem;border-radius:2rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}.toast.on{opacity:1}
+.check{list-style:none;padding:0;max-width:66ch}.check label{display:flex;gap:.9rem;padding:.6rem 0;border-bottom:1px solid var(--hair);cursor:pointer;min-height:2.75rem}.check input{width:1.25rem;height:1.25rem;accent-color:var(--main);flex:none;margin-top:.2rem}
 .depth-off-edge :is(.deck-core,.deck-side){background:none}.depth-off-edge .deck-front{background:var(--card)}.depth-off-shadow .deck-core{box-shadow:none}.depth-off-sheen .deck-sheen{display:none}.depth-off-pattern .deck-pattern{display:none}.depth-off-lift .deck-front>*, .depth-off-lift .deck-slots>*, .depth-off-lift .deck-layer{transform:none!important}.depth-off-lift .deck-figure{text-shadow:none}.depth-off-foil .deck-foil{display:none}
 @media (max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}nav.toc{position:sticky;top:0;z-index:5;margin:0 calc(clamp(1.1rem,4vw,3rem)*-1);background:var(--bg);padding:.4rem clamp(1.1rem,4vw,3rem);max-height:80vh;border-bottom:1px solid var(--hair)}nav.toc summary{display:flex;align-items:center;min-height:2.75rem;font-weight:650;cursor:pointer}nav.toc a{padding:.55rem .7rem}}
 @media (max-width:860px){.apart,.maker,.spec{grid-template-columns:minmax(0,1fr)}.shapes{grid-template-columns:repeat(3,minmax(0,1fr))}.stagebox{height:31rem}
@@ -210,7 +210,7 @@ input[type=range]{width:100%;accent-color:var(--sun);min-height:2.75rem;margin:0
 <div class="moods" id="moods"></div><p>Choose a value to copy it. The two ratios are text on the card and the big number on the card. Text needs at least 4.5.</p>
 <h3>Start from your own brand colour</h3><div class="maker" id="maker"><div id="makerCard"></div><div><label class="sl" for="brand">Brand colour</label><div class="row" style="margin:.4rem 0 1rem"><input type="color" id="brand" value="#5b2fd6"><span class="row" id="brandTry"></span></div><pre><code id="makerOut"></code></pre><button class="btn main" id="makerCopy">Copy this mood</button></div></div>
 <p>If a colour is too close to both light and dark text, the card moves lighter or darker, only as far as readable text needs.</p>
-<div class="two"><div><h3>What each colour does</h3><ul><li><b>card</b>: the paper</li><li><b>ink</b>: all text on the paper</li><li><b>accent</b>: the big number, and nothing else</li><li><b>room</b>: the light behind the card</li><li><b>edge</b>: the dark at the edge of the room</li></ul></div><div><h3>What never changes</h3><ul><li>The gold rim, so a deck of eight colours is still one deck</li><li>The cream back, so long text is easy to read</li><li>The dark control bar with one yellow button</li></ul></div></div></section>
+<div class="two"><div><h3>What each colour does</h3><ul><li><b>card</b>: the paper</li><li><b>ink</b>: all text on the paper</li><li><b>accent</b>: the big number, and nothing else</li><li><b>room</b>: the light behind the card</li><li><b>edge</b>: the dark at the edge of the room</li></ul></div><div><h3>What never changes</h3><ul><li>The gold rim, so a deck of eight colours is still one deck</li><li>The cream back, so long text is easy to read</li><li>The dark control bar with one aqua button</li></ul></div></div></section>
 
 <section id="type"><h2>Type and size</h2><p class="lead">One rounded typeface, already on the device. Big jumps in size, few weights.</p>
 <div class="spec"><div id="typeCard"></div><div class="scroll"><table><thead><tr><th>Text</th><th>Size</th><th>Weight</th><th>Line height</th></tr></thead><tbody>
@@ -623,7 +623,7 @@ $('#sceneCode').textContent=`const at = (z, style, svg) =>\n  ({ z, html: \`<div
 
 /* motion */
 const run=(k,c)=>{const s=spring({k,c}),l=[];s.to=1;let top=0,rest=0;for(let i=0;i<=240;i++){l.push(s.pos);top=Math.max(top,s.pos);if(Math.abs(s.pos-1)>.01)rest=i/200;s.step(1/200)}return{l,top,rest}},line=l=>l.map((y,i)=>`${i?'L':'M'}${(30+i*2.25).toFixed(1)} ${(280-y*190).toFixed(1)}`).join('');
-const drawSpring=()=>{const k=+$('#kR').value,c=+$('#cR').value,a=run(k,c),b=run(110,18);$('#kO').textContent=k;$('#cO').textContent=c;$('#curve').innerHTML=`<path d="M30 90H570M30 280H570" stroke="#ffffff30"/><path d="${line(b.l)}" fill="none" stroke="#ffffff66" stroke-width="2" stroke-dasharray="5 6"/><path d="${line(a.l)}" fill="none" stroke="#ffd98a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#cdbfb6" font-size="17"><text x="30" y="310">let go</text><text x="480" y="310" text-anchor="middle">1 second</text><text x="570" y="80" text-anchor="end">next card</text></g>`;
+const drawSpring=()=>{const k=+$('#kR').value,c=+$('#cR').value,a=run(k,c),b=run(110,18);$('#kO').textContent=k;$('#cO').textContent=c;$('#curve').innerHTML=`<path d="M30 90H570M30 280H570" stroke="#ffffff30"/><path d="${line(b.l)}" fill="none" stroke="#ffffff66" stroke-width="2" stroke-dasharray="5 6"/><path d="${line(a.l)}" fill="none" stroke="#7de2d1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#cdbfb6" font-size="17"><text x="30" y="310">let go</text><text x="480" y="310" text-anchor="middle">1 second</text><text x="570" y="80" text-anchor="end">next card</text></g>`;
   const over=(a.top-1)*100;$('#springNote').textContent=`${a.rest>=1.19?'Still moving after 1.2 seconds':`At rest after ${a.rest.toFixed(2)} seconds`}. ${over>8?`It overshoots by ${over.toFixed(0)}%, which feels loose.`:a.rest>.8?'That feels heavy and slow.':over>1?`A tiny overshoot of ${over.toFixed(1)}%.`:'No visible bounce.'}`};$('#kR').oninput=$('#cR').oninput=drawSpring;$('#springReset').onclick=()=>{$('#kR').value=110;$('#cR').value=18;drawSpring()};drawSpring();
 let moveDeck;const buildMove=()=>{moveDeck?.destroy();moveDeck=createDeck($('#moveDeck'),DECKS.Numbers.map(d=>({...d,celebrate:false,back:{title:'The back',text:['Cream paper, dark text, room for the story.']}})),{room:false,controls:false})};buildMove();
 const step=()=>moveDeck.index===4?moveDeck.go(0):moveDeck.next();
